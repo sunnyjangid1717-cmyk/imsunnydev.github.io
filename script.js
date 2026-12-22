@@ -1012,3 +1012,18 @@ function initDepthText() {
 
     new DepthTextEffect(titleElement);
 }
+// Copy Email Feature
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+const copyTooltip = document.getElementById('copyTooltip');
+
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('sunnyjangid1717@gmail.com');
+        copyTooltip.textContent = 'Email Copied! ✓';
+        copyTooltip.style.opacity = '1';
+        setTimeout(() => {
+            copyTooltip.textContent = 'Copy Email';
+            copyTooltip.style.opacity = '';
+        }, 2000);
+    });
+}
