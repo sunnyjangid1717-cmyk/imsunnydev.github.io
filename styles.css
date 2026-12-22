@@ -2343,4 +2343,47 @@ body {
 .cli-output p, .cli-output div {
     margin-bottom: 8px;
 }
+/* Real Gemini Winter Frost Effect */
+#geminiFrostCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#geminiFrostCanvas.frozen {
+  opacity: 1;
+}
+
+.gemini-frost-hint {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(15px);
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  color: #eaf7ff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  background: rgba(14, 34, 56, 0.55);
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 238, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 15, 35, 0.25);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.gemini-frost-hint.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 
