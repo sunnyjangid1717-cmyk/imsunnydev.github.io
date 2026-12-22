@@ -1,6 +1,6 @@
-/* ============================================
-   PRIME PORTFOLIO - INTERACTIVE JAVASCRIPT
-   ============================================ */
+/* ==================================================
+     SUNNY PRIME PORTFOLIO - INTERACTIVE JAVASCRIPT
+   ================================================== */
 
 // Wait for DOM to be ready
 document.addEventListener('DOMContentLoaded', () => {
