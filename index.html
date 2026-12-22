@@ -1098,36 +1098,66 @@ server {
             </div>
         </div>
     </section>
-        <!-- Interactive Terminal Section -->
+            <!-- Interactive Kali Linux Terminal Section -->
     <section id="terminal" class="terminal-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Interactive Shell</span>
-                <h2 class="section-title reveal-text">Try My <span class="gradient-text">Developer Terminal</span></h2>
+                <span class="section-tag">Kali Linux Shell</span>
+                <h2 class="section-title reveal-text">Root Access: <span class="gradient-text">Interactive Terminal</span></h2>
             </div>
 
-            <div class="cli-window glass-card">
-                <div class="cli-header">
-                    <div class="cli-dots">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
+            <div class="kali-window">
+                <div class="kali-titlebar">
+                    <div class="kali-controls">
+                        <span class="k-btn close"></span>
+                        <span class="k-btn min"></span>
+                        <span class="k-btn max"></span>
                     </div>
-                    <span class="cli-title">sunny@kali-linux: ~ (bash)</span>
+                    <div class="kali-tab">
+                        <i class="fas fa-terminal"></i>
+                        <span>sunny@kali: ~ (zsh)</span>
+                    </div>
+                    <div class="kali-badge">ROOT</div>
                 </div>
-                <div class="cli-body" id="cliBody">
+
+                <div class="kali-body" id="cliBody">
                     <div class="cli-output" id="cliOutput">
-                        <p class="cli-welcome">Welcome to <strong>IMSUNNYDEV</strong> Security & Dev Terminal v2.0</p>
-                        <p>Type <span class="cmd-highlight">'help'</span> and press Enter to see available commands.</p>
+                        <div class="kali-banner">
+<pre>
+ ___ __  __ ____  _   _ _   _ _   ___   ______  _______     __
+
+|_ _|  \/  / ___|| | | | \ | | \ | \ \ / /  _ \| ____\ \   / /
+ | || |\/| \___ \| | | |  \| |  \| |\ V /| | | |  _|  \ \ / / 
+ | || |  | |___) | |_| | |\  | |\  | | | | |_| | |___  \ V /  
+|___|_|  |_|____/ \___/|_| \_|_| \_| |_| |____/|_____|  \_/   
+</pre>
+                        </div>
+                        <p class="kali-sys">[+] Kali GNU/Linux Rolling 2026.1 (x86_64) — Security & Dev Environment</p>
+                        <p>Type <span class="cmd-highlight">help</span> or click a quick command below to execute:</p>
+                        <div class="quick-cmds">
+                            <button type="button" class="q-cmd" data-cmd="help">help</button>
+                            <button type="button" class="q-cmd" data-cmd="neofetch">neofetch</button>
+                            <button type="button" class="q-cmd" data-cmd="skills">skills</button>
+                            <button type="button" class="q-cmd" data-cmd="nmap">nmap</button>
+                            <button type="button" class="q-cmd" data-cmd="projects">projects</button>
+                            <button type="button" class="q-cmd" data-cmd="clear">clear</button>
+                        </div>
                     </div>
-                    <div class="cli-input-line">
-                        <span class="cli-prompt">guest@imsunnydev:~$</span>
-                        <input type="text" id="cliInput" autocomplete="off" spellcheck="false" placeholder="Type 'help' here...">
+
+                    <!-- Authentic Kali Zsh Two-Line Prompt -->
+                    <div class="kali-prompt-box">
+                        <div class="prompt-top">┌──(<span class="p-user">sunny㉿kali</span>)-[<span class="p-path">~/portfolio</span>]</div>
+                        <div class="prompt-bottom">
+                            <span class="p-arrow">└─$</span>
+                            <input type="text" id="cliInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Enter command...">
+                            <button type="button" id="cliRunBtn" class="cli-run-btn">RUN ↵</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
 
 
     <!-- Footer -->
