@@ -1027,50 +1027,95 @@ if (copyEmailBtn) {
         }, 2000);
     });
 }
-// Interactive CLI Terminal
-const cliInput = document.getElementById('cliInput');
-const cliOutput = document.getElementById('cliOutput');
-const cliBody = document.getElementById('cliBody');
+// Authentic Kali Linux Interactive Terminal
+document.addEventListener('DOMContentLoaded', () => {
+    const cliInput = document.getElementById('cliInput');
+    const cliOutput = document.getElementById('cliOutput');
+    const cliBody = document.getElementById('cliBody');
+    const cliRunBtn = document.getElementById('cliRunBtn');
+    const quickBtns = document.querySelectorAll('.q-cmd');
 
-if (cliInput && cliOutput) {
+    if (!cliInput || !cliOutput) return;
+
     const commands = {
-        help: `Available commands:<br>
-               <span class="cmd-highlight">whoami</span> - About Sunny Jangid<br>
-               <span class="cmd-highlight">skills</span> - View technical arsenal<br>
-               <span class="cmd-highlight">projects</span> - Explore built projects<br>
-               <span class="cmd-highlight">contact</span> - Get contact details<br>
-               <span class="cmd-highlight">clear</span> - Clear terminal screen`,
-        whoami: `Sunny Jangid (imsunnydev) — Full-Stack Web Developer, Cybersecurity Enthusiast & IoT/Hardware Builder from India.`,
-        skills: `[+] Web: HTML5, CSS3, JavaScript, React<br>
-                 [+] Security: Kali Linux, Nmap, Network Auditing, Pen-Testing<br>
-                 [+] Hardware/IoT: NodeMCU ESP8266, Arduino, PCB Diagnostics`,
-        projects: `1. Prime Developer Portfolio<br>
-                   2. Shree ji Enterprises (Bilingual E-Commerce)<br>
-                   3. Interactive Web Music Studio<br>
-                   Type 'contact' to collaborate on a project!`,
-        contact: `Email: sunnyjangid1717@gmail.com | GitHub: https://github.com`
+        help: `<div style="color:#a9b1d6;">
+                <span class="cmd-highlight">neofetch</span>  - Display system & developer specs<br>
+                <span class="cmd-highlight">whoami</span>    - Show current user identity<br>
+                <span class="cmd-highlight">skills</span>    - List Web, Security & IoT arsenal<br>
+                <span class="cmd-highlight">nmap</span>      - Run simulated port & service scan<br>
+                <span class="cmd-highlight">projects</span>  - View deployed repositories<br>
+                <span class="cmd-highlight">clear</span>     - Clear terminal screen
+               </div>`,
+        whoami: `<span style="color:#9ece6a;">root@sunnyjangid</span> — Full-Stack Developer, Cybersecurity Researcher & IoT Architect (imsunnydev).`,
+        neofetch: `<div style="color:#7aa2f7;">
+                    <strong>OS:</strong> Kali GNU/Linux Rolling x86_64<br>
+                    <strong>Host:</strong> imsunnydev.github.io<br>
+                    <strong>Kernel:</strong> Web-Dev + Cybersecurity + IoT<br>
+                    <strong>Shell:</strong> zsh 5.9 (imsunnydev-theme)<br>
+                    <strong>Languages:</strong> JS, Python, C++, HTML/CSS, Bash
+                   </div>`,
+        skills: `<div style="color:#9ece6a;">
+                  [+] <strong>Web Stack:</strong> HTML5, CSS3, JavaScript (ES6+), React, Tailwind<br>
+                  [+] <strong>Cybersecurity:</strong> Kali Linux, Nmap, Network Auditing, Pen-Testing<br>
+                  [+] <strong>Hardware & IoT:</strong> NodeMCU ESP8266, Arduino, Relay Automation
+                 </div>`,
+        nmap: `<div style="color:#e0af68;">
+                Starting Nmap 7.94 scan on imsunnydev.github.io...<br>
+                PORT     STATE SERVICE       VERSION<br>
+                80/tcp   open  http          GitHub Pages CDN<br>
+                443/tcp  open  ssl/https     TLS 1.3 Secured<br>
+                8080/tcp open  dev-portfolio Full-Stack Ready<br>
+                <span style="color:#9ece6a;">Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds.</span>
+               </div>`,
+        projects: `<div style="color:#bb9af7;">
+                    1. <strong>Prime Developer Portfolio</strong> [HTML/CSS/GSAP]<br>
+                    2. <strong>Shree ji Enterprises</strong> [Bilingual E-Commerce]<br>
+                    3. <strong>Interactive Web Music Studio</strong> [Web Audio API]
+                   </div>`
     };
 
-    cliBody.addEventListener('click', () => cliInput.focus());
+    function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
 
+        // Print user command in Kali Zsh style
+        const historyBlock = document.createElement('div');
+        historyBlock.innerHTML = `<div class="prompt-top">┌──(<span class="p-user">sunny㉿kali</span>)-[<span class="p-path">~/portfolio</span>]</div>
+                                  <div><span class="p-arrow">└─$</span> <span style="color:#fff;">${rawCmd}</span></div>`;
+        cliOutput.appendChild(historyBlock);
+
+        if (cmd === 'clear') {
+            cliOutput.innerHTML = '';
+        } else {
+            const response = document.createElement('div');
+            response.innerHTML = commands[cmd] || `<span style="color:#f7768e;">zsh: command not found: ${cmd}</span>. Type <span class="cmd-highlight">help</span> for available commands.`;
+            cliOutput.appendChild(response);
+        }
+
+        cliInput.value = '';
+        cliBody.scrollTop = cliBody.scrollHeight;
+    }
+
+    // Keyboard Enter support
     cliInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-            const cmd = cliInput.value.trim().toLowerCase();
-            if (cmd) {
-                const userLine = document.createElement('p');
-                userLine.innerHTML = `<span class="cli-prompt">guest@imsunnydev:~$</span> ${cmd}`;
-                cliOutput.appendChild(userLine);
-
-                if (cmd === 'clear') {
-                    cliOutput.innerHTML = '';
-                } else {
-                    const responseLine = document.createElement('p');
-                    responseLine.innerHTML = commands[cmd] || `Command not found: '${cmd}'. Type <span class="cmd-highlight">'help'</span> for a list of commands.`;
-                    cliOutput.appendChild(responseLine);
-                }
-            }
-            cliInput.value = '';
-            cliBody.scrollTop = cliBody.scrollHeight;
+            e.preventDefault();
+            executeCommand(cliInput.value);
         }
     });
-}
+
+    // Run button support (great for mobile)
+    if (cliRunBtn) {
+        cliRunBtn.addEventListener('click', () => {
+            executeCommand(cliInput.value);
+            cliInput.focus();
+        });
+    }
+
+    // Clickable Quick Command pills
+    quickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            executeCommand(btn.getAttribute('data-cmd'));
+        });
+    });
+});
