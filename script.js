@@ -1191,7 +1191,73 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hint) hint.classList.add("visible");
   }
 
-  // Cursor / Touch move karne par jahan cursor jaye wahan ki barf pighalna
+ (function () {
+  const canvas = document.getElementById("geminiFrostCanvas");
+  const hint = document.getElementById("frostHint");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let idleTimer, meltTimer;
+  let isFrozen = false;
+  const IDLE_DELAY = 5000; // 5 second baad frost jamegi
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+  resizeCanvas();
+
+  function drawGeminiFrost() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+
+    const grad = ctx.createRadialGradient(
+      w / 2, h / 2, Math.min(w, h) * 0.15,
+      w / 2, h / 2, Math.max(w, h) * 0.72
+    );
+    grad.addColorStop(0, "rgba(215, 242, 255, 0.08)");
+    grad.addColorStop(0.55, "rgba(185, 232, 255, 0.42)");
+    grad.addColorStop(1, "rgba(235, 249, 255, 0.85)");
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const crystalCount = Math.floor((w * h) / 3500);
+    for (let i = 0; i < crystalCount; i++) {
+      let x = Math.random() * w;
+      let y = Math.random() * h;
+      const dist = Math.hypot(x - w / 2, y - h / 2) / (Math.max(w, h) / 2);
+      if (Math.random() > dist + 0.15) continue;
+
+      const size = Math.random() * 5 + 1.5;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.random() * Math.PI);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.3 + dist * 0.5})`;
+      ctx.lineWidth = 1;
+
+      for (let b = 0; b < 3; b++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(-size, 0);
+        ctx.lineTo(size, 0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function startFreeze() {
+    if (isFrozen) return;
+    isFrozen = true;
+    drawGeminiFrost();
+    canvas.classList.add("frozen");
+    if (hint) hint.classList.add("visible");
+  }
+
   function wipeFrostAt(x, y) {
     if (!isFrozen) return;
     ctx.save();
@@ -1206,7 +1272,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fill();
     ctx.restore();
 
-    // Thodi der baad poori screen smoothly normal ho jaye
     clearTimeout(meltTimer);
     meltTimer = setTimeout(unfreezeCompletely, 900);
   }
@@ -1223,7 +1288,6 @@ document.addEventListener('DOMContentLoaded', () => {
     idleTimer = setTimeout(startFreeze, IDLE_DELAY);
   }
 
-  // Mouse aur Touch events
   window.addEventListener("mousemove", (e) => {
     if (isFrozen) {
       wipeFrostAt(e.clientX, e.clientY);
@@ -1252,4 +1316,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   resetIdleTimer();
 })();
+
 
