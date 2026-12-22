@@ -2171,90 +2171,176 @@ body {
 .float-btn:hover .float-tooltip {
     opacity: 1;
 }
-/* Interactive CLI Terminal */
+/* Authentic Kali Linux Terminal */
 .terminal-section {
     padding: 80px 0;
 }
 
-.cli-window {
-    max-width: 800px;
+.kali-window {
+    max-width: 850px;
     margin: 0 auto;
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
-    background: rgba(10, 15, 28, 0.85);
-    border: 1px solid rgba(0, 240, 255, 0.25);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    font-family: 'Space Grotesk', monospace;
+    background: #0c0e14;
+    border: 1px solid #2b3245;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(54, 123, 240, 0.15);
+    font-family: 'Fira Code', 'Space Grotesk', monospace;
 }
 
-.cli-header {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 12px 18px;
+.kali-titlebar {
+    background: #161922;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    justify-content: space-between;
+    border-bottom: 1px solid #252a3a;
 }
 
-.cli-dots {
+.kali-controls {
     display: flex;
     gap: 8px;
 }
 
-.cli-dots .dot {
+.k-btn {
     width: 12px;
     height: 12px;
     border-radius: 50%;
 }
 
-.dot.red { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green { background: #27c93f; }
+.k-btn.close { background: #ff5f56; }
+.k-btn.min { background: #ffbd2e; }
+.k-btn.max { background: #27c93f; }
 
-.cli-title {
-    margin: 0 auto;
-    color: #94a3b8;
+.kali-tab {
+    color: #a9b1d6;
     font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.cli-body {
+.kali-tab i {
+    color: #367bf0;
+}
+
+.kali-badge {
+    background: rgba(255, 0, 85, 0.15);
+    color: #ff0055;
+    border: 1px solid rgba(255, 0, 85, 0.4);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.kali-body {
     padding: 20px;
-    min-height: 280px;
-    max-height: 380px;
+    min-height: 340px;
+    max-height: 450px;
     overflow-y: auto;
-    color: #e2e8f0;
-    font-size: 0.95rem;
+    color: #c0caf5;
+    font-size: 0.92rem;
     line-height: 1.6;
-    cursor: text;
 }
 
-.cli-output p {
+.kali-banner pre {
+    color: #367bf0;
+    font-size: 0.65rem;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    text-shadow: 0 0 10px rgba(54, 123, 240, 0.4);
+}
+
+.kali-sys {
+    color: #7aa2f7;
     margin-bottom: 8px;
 }
 
 .cmd-highlight {
-    color: #00F0FF;
+    color: #00f0ff;
+    font-weight: 700;
+}
+
+.quick-cmds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px 0;
+}
+
+.q-cmd {
+    background: rgba(54, 123, 240, 0.12);
+    border: 1px solid rgba(54, 123, 240, 0.4);
+    color: #7aa2f7;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.q-cmd:hover {
+    background: #367bf0;
+    color: #fff;
+}
+
+.kali-prompt-box {
+    margin-top: 12px;
+}
+
+.prompt-top {
+    color: #367bf0;
     font-weight: 600;
 }
 
-.cli-input-line {
+.p-user {
+    color: #ff0055;
+    font-weight: 700;
+}
+
+.p-path {
+    color: #7aa2f7;
+}
+
+.prompt-bottom {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 2px;
 }
 
-.cli-prompt {
-    color: #27c93f;
-    font-weight: 600;
-    white-space: nowrap;
+.p-arrow {
+    color: #367bf0;
+    font-weight: 700;
 }
 
 #cliInput {
     background: transparent;
     border: none;
     outline: none;
-    color: #fff;
+    color: #9ece6a;
     font-family: inherit;
     font-size: 0.95rem;
     width: 100%;
+    caret-color: #ff0055;
 }
+
+.cli-run-btn {
+    background: #27c93f;
+    color: #000;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cli-output p, .cli-output div {
+    margin-bottom: 8px;
+}
+
