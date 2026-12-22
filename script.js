@@ -1119,3 +1119,137 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+(function () {
+  const canvas = document.getElementById("geminiFrostCanvas");
+  const hint = document.getElementById("frostHint");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let idleTimer, meltTimer;
+  let isFrozen = false;
+  const IDLE_DELAY = 8000; // 8 second idle rehne par frost jamegi
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+  resizeCanvas();
+
+  // Real Crystalline Frost Texture & Edge Freeze Draw Karna
+  function drawGeminiFrost() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+
+    // 1. Edges se center ki taraf glossy icy vignette
+    const grad = ctx.createRadialGradient(
+      w / 2, h / 2, Math.min(w, h) * 0.18,
+      w / 2, h / 2, Math.max(w, h) * 0.72
+    );
+    grad.addColorStop(0, "rgba(215, 242, 255, 0.08)");
+    grad.addColorStop(0.55, "rgba(185, 232, 255, 0.36)");
+    grad.addColorStop(1, "rgba(235, 249, 255, 0.78)");
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Kinaron par barf ke chhote ice crystals / snowflakes draw karna
+    const crystalCount = Math.floor((w * h) / 3800);
+    for (let i = 0; i < crystalCount; i++) {
+      // Zyada crystals edges ke paas rakhein
+      let x = Math.random() * w;
+      let y = Math.random() * h;
+      const distFromCenter = Math.hypot(x - w / 2, y - h / 2) / (Math.max(w, h) / 2);
+      if (Math.random() > distFromCenter + 0.15) continue;
+
+      const size = Math.random() * 4.5 + 1.2;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.random() * Math.PI);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 + distFromCenter * 0.45})`;
+      ctx.lineWidth = 0.9;
+
+      // 6-branch ice crystal
+      for (let b = 0; b < 3; b++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(-size, 0);
+        ctx.lineTo(size, 0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function startFreeze() {
+    if (isFrozen) return;
+    isFrozen = true;
+    drawGeminiFrost();
+    canvas.classList.add("frozen");
+    if (hint) hint.classList.add("visible");
+  }
+
+  // Cursor / Touch move karne par jahan cursor jaye wahan ki barf pighalna
+  function wipeFrostAt(x, y) {
+    if (!isFrozen) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    const brush = ctx.createRadialGradient(x, y, 10, x, y, 95);
+    brush.addColorStop(0, "rgba(0,0,0,1)");
+    brush.addColorStop(0.6, "rgba(0,0,0,0.65)");
+    brush.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = brush;
+    ctx.beginPath();
+    ctx.arc(x, y, 95, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Thodi der baad poori screen smoothly normal ho jaye
+    clearTimeout(meltTimer);
+    meltTimer = setTimeout(unfreezeCompletely, 900);
+  }
+
+  function unfreezeCompletely() {
+    isFrozen = false;
+    canvas.classList.remove("frozen");
+    if (hint) hint.classList.remove("visible");
+    resetIdleTimer();
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(startFreeze, IDLE_DELAY);
+  }
+
+  // Mouse aur Touch events
+  window.addEventListener("mousemove", (e) => {
+    if (isFrozen) {
+      wipeFrostAt(e.clientX, e.clientY);
+    } else {
+      resetIdleTimer();
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (isFrozen && e.touches[0]) {
+      wipeFrostAt(e.touches[0].clientX, e.touches[0].clientY);
+    } else {
+      resetIdleTimer();
+    }
+  }, { passive: true });
+
+  ["mousedown", "touchstart", "scroll", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      if (isFrozen) {
+        unfreezeCompletely();
+      } else {
+        resetIdleTimer();
+      }
+    }, { passive: true });
+  });
+
+  resetIdleTimer();
+})();
+
