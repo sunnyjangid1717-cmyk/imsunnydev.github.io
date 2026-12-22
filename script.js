@@ -475,7 +475,7 @@ function initContactForm() {
         const message = document.getElementById('message').value;
 
         try {
-            const response = await fetch("https://formsubmit.co/sunnyjangid1717@gmail.com", {
+            const response = await fetch("https://formsubmit.co/ajax/sunnyjangid1717@gmail.com", {
                 method: "POST",
                 headers: { 
                     'Content-Type': 'application/json',
