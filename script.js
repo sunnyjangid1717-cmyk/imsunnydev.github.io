@@ -1027,3 +1027,50 @@ if (copyEmailBtn) {
         }, 2000);
     });
 }
+// Interactive CLI Terminal
+const cliInput = document.getElementById('cliInput');
+const cliOutput = document.getElementById('cliOutput');
+const cliBody = document.getElementById('cliBody');
+
+if (cliInput && cliOutput) {
+    const commands = {
+        help: `Available commands:<br>
+               <span class="cmd-highlight">whoami</span> - About Sunny Jangid<br>
+               <span class="cmd-highlight">skills</span> - View technical arsenal<br>
+               <span class="cmd-highlight">projects</span> - Explore built projects<br>
+               <span class="cmd-highlight">contact</span> - Get contact details<br>
+               <span class="cmd-highlight">clear</span> - Clear terminal screen`,
+        whoami: `Sunny Jangid (imsunnydev) — Full-Stack Web Developer, Cybersecurity Enthusiast & IoT/Hardware Builder from India.`,
+        skills: `[+] Web: HTML5, CSS3, JavaScript, React<br>
+                 [+] Security: Kali Linux, Nmap, Network Auditing, Pen-Testing<br>
+                 [+] Hardware/IoT: NodeMCU ESP8266, Arduino, PCB Diagnostics`,
+        projects: `1. Prime Developer Portfolio<br>
+                   2. Shree ji Enterprises (Bilingual E-Commerce)<br>
+                   3. Interactive Web Music Studio<br>
+                   Type 'contact' to collaborate on a project!`,
+        contact: `Email: sunnyjangid1717@gmail.com | GitHub: https://github.com`
+    };
+
+    cliBody.addEventListener('click', () => cliInput.focus());
+
+    cliInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const cmd = cliInput.value.trim().toLowerCase();
+            if (cmd) {
+                const userLine = document.createElement('p');
+                userLine.innerHTML = `<span class="cli-prompt">guest@imsunnydev:~$</span> ${cmd}`;
+                cliOutput.appendChild(userLine);
+
+                if (cmd === 'clear') {
+                    cliOutput.innerHTML = '';
+                } else {
+                    const responseLine = document.createElement('p');
+                    responseLine.innerHTML = commands[cmd] || `Command not found: '${cmd}'. Type <span class="cmd-highlight">'help'</span> for a list of commands.`;
+                    cliOutput.appendChild(responseLine);
+                }
+            }
+            cliInput.value = '';
+            cliBody.scrollTop = cliBody.scrollHeight;
+        }
+    });
+}
